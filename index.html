@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anya & Dhanica | Grade 7</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background: #ffe4ef;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+body.dark {
+  background: #241321;
+  color: #fff;
+}
+header {
+  background: linear-gradient(135deg, #ec4899, #f9a8d4);
+  color: white;
+  text-align: center;
+  padding: 36px 15px;
+  border-bottom: 5px solid #db2777;
+}
+body.dark header {
+  background: linear-gradient(135deg, #831843, #be185d);
+}
+.avatars {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 15px;
+}
+.av {
+  position: relative;
+  width: 105px;
+  height: 105px;
+  background: white;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+.av:hover {
+  transform: scale(1.05);
+}
+.av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.av input { display: none; }
+h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 8px 0;
+}
+.subtitle {
+  font-size: 15px;
+  margin-bottom: 16px;
+  opacity: 0.95;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.2s;
+}
+button:hover { transform: translateY(-2px); }
+button:focus-visible {
+  outline: 3px solid #831843;
+  outline-offset: 3px;
+}
+.btn {
+  background: #be185d;
+  color: white;
+  margin: 6px 4px;
+}
+.btn:hover {
+  background: #9d174d;
+}
+.btn-secondary {
+  background: #f472b6;
+  color: #500724;
+  margin: 6px 4px;
+}
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+.card {
+  background: white;
+  border: 1px solid #fbcfe8;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(157, 23, 77, 0.08);
+}
+body.dark .card {
+  background: #3b2335;
+  border-color: #71345a;
+}
+h2 {
+  color: #db2777;
+  font-size: 21px;
+  margin-top: 0;
+}
+body.dark h2 { color: #f9a8d4; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.box {
+  background: #fce7f3;
+  border: 1px solid #f9a8d4;
+  padding: 15px;
+  border-radius: 12px;
+  color: #831843;
+  text-align: center;
+  line-height: 1.6;
+}
+body.dark .box {
+  background: #502b46;
+  border-color: #9d4777;
+  color: white;
+}
+.hobby-btn {
+  width: 100%;
+  min-height: 55px;
+  font-size: 16px;
+}
+.hobby-btn:hover {
+  background: #fbcfe8;
+}
+body.dark .hobby-btn:hover {
+  background: #663659;
+}
+#h-text, #f-text {
+  font-weight: bold;
+  color: #be185d;
+  margin-top: 15px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+body.dark #h-text,
+body.dark #f-text { color: #f9a8d4; }
+pre {
+  background: #241321;
+  color: #f9a8d4;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* IMAGE GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 3px solid #f9a8d4;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+.delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(190, 24, 93, 0.9);
+  color: white;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* EMOJI CUSTOMIZATION */
+.emoji-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.emoji-control {
+  background: #fce7f3;
+  padding: 12px;
+  border-radius: 10px;
+  color: #831843;
+}
+.emoji-control input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 7px;
+  border: 1px solid #f9a8d4;
+  border-radius: 8px;
+  font-size: 20px;
+  text-align: center;
+}
+body.dark .emoji-control {
+  background: #502b46;
+  color: white;
+}
+body.dark .emoji-control input {
+  background: #241321;
+  color: white;
+  border-color: #9d4777;
+}
+input[type="file"] {
+  max-width: 100%;
+}
+/* LIGHTBOX MODAL */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox img {
+  max-width: 92vw;
+  max-height: 85vh;
+  border-radius: 14px;
+  border: 4px solid #f9a8d4;
+}
+footer {
+  text-align: center;
+  padding: 22px;
+  background: #fbcfe8;
+  color: #831843;
+  font-size: 14px;
+  line-height: 1.6;
+}
+body.dark footer {
+  background: #3b2335;
+  color: #f9a8d4;
+}
+@media (max-width: 600px) {
+  header { padding: 25px 12px; }
+  .av { width: 85px; height: 85px; }
+  main { padding: 0 12px; margin: 15px auto; }
+  .card { padding: 17px; }
+  .grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .emoji-controls { grid-template-columns: 1fr; }
+  button { font-size: 14px; }
+  .demo-buttons button { flex: 1 1 28%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="avatars">
+    <label class="av" title="Click to change Anya's photo">
+      <img id="img-anya"
+        src="https://placehold.co/150x150/f9a8d4/831843?text=Anya"
+        alt="Anya">
+      <input type="file" accept="image/*" onchange="loadPic(event, 'img-anya')">
+    </label>
+    <label class="av" title="Click to change Dhanica's photo">
+      <img id="img-dhanica"
+        src="https://placehold.co/150x150/f9a8d4/831843?text=Dhanica"
+        alt="Dhanica">
+      <input type="file" accept="image/*" onchange="loadPic(event, 'img-dhanica')">
+    </label>
+  </div>
+  <h1>Hi, We're Anya & Dhanica 💖</h1>
+  <p class="subtitle">Grade 7 - Adelfa • Creative Technology</p>
+  <button class="btn" id="theme-btn" onclick="toggleTheme()">
+    🌙 Switch to Dark Mode
+  </button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>👯‍♀️ Meet the Team</h2>
+    <div class="grid">
+      <div class="box">
+        <strong>ANYA</strong><br>
+        Age 13 • Grade 7<br>
+        GWAPA ✨
+      </div>
+      <div class="box">
+        <strong>DHANICA</strong><br>
+        Age 13 • Grade 7<br>
+        GWAPA ✨
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎀 Our Hobbies (Tap One!)</h2>
+    <div class="grid">
+      <button class="box hobby-btn" onclick="showH('💄 We enjoy doing makeup and trying cute looks!')">
+        <span id="emoji1">💄</span> Makeup
+      </button>
+      <button class="box hobby-btn" onclick="showH('💃 We love dancing to trending songs!')">
+        <span id="emoji2">💃</span> Dancing
+      </button>
+      <button class="box hobby-btn" onclick="showH('🎧 We listen to music while working on projects!')">
+        <span id="emoji3">🎧</span> Music
+      </button>
+      <button class="box hobby-btn" onclick="showH('💻 We built this webpage together in Creative Tech!')">
+        <span id="emoji4">💻</span> Coding
+      </button>
+    </div>
+    <p id="h-text" aria-live="polite">
+      Choose a hobby above to learn more about us!
+    </p>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="card">
+    <h2>📸 Our Photo Gallery</h2>
+    <p>Add your favorite pictures together! (Click any photo to view full size)</p>
+    <label for="gallery-upload"><strong>Choose Photos:</strong></label><br><br>
+    <input type="file" id="gallery-upload" accept="image/*" multiple>
+    <div class="gallery" id="gallery"></div>
+    <p id="gallery-count">No photos uploaded yet.</p>
+  </section>
+
+  <!-- EMOJI CUSTOMIZATION -->
+  <section class="card">
+    <h2>✨ Customize Our Emojis</h2>
+    <p>Change the emojis shown in the hobbies section!</p>
+    <div class="emoji-controls">
+      <div class="emoji-control">
+        <strong>Makeup Emoji</strong>
+        <input id="emoji-input1" value="💄" maxlength="8">
+      </div>
+      <div class="emoji-control">
+        <strong>Dancing Emoji</strong>
+        <input id="emoji-input2" value="💃" maxlength="8">
+      </div>
+      <div class="emoji-control">
+        <strong>Music Emoji</strong>
+        <input id="emoji-input3" value="🎧" maxlength="8">
+      </div>
+      <div class="emoji-control">
+        <strong>Coding Emoji</strong>
+        <input id="emoji-input4" value="💻" maxlength="8">
+      </div>
+    </div>
+    <button class="btn" onclick="applyEmojis()">✅ Apply New Emojis</button>
+    <button class="btn btn-secondary" onclick="resetEmojis()">🔄 Reset Emojis</button>
+  </section>
+
+  <section class="card">
+    <h2>🎲 Random Fun Fact</h2>
+    <button class="btn" onclick="newFact()">✨ Show a Fun Fact</button>
+    <p id="f-text" aria-live="polite">
+      Click the button to discover something fun!
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>👩‍💻 How We Coded This (Class Demo)</h2>
+    <div class="demo-buttons">
+      <button class="btn" onclick="demo('html')">1. HTML</button>
+      <button class="btn" onclick="demo('css')">2. CSS</button>
+      <button class="btn" onclick="demo('js')">3. JavaScript</button>
+    </div>
+    <div id="demo-box" style="margin-top:15px;">
+      <p><strong>🧱 HTML:</strong> Creates the headings, images, and buttons.</p>
+     
+    </div>
+  </section>
+</main>
+
+<!-- LIGHTBOX FOR GALLERY PREVIEW -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Full preview">
+</div>
+
+<footer>
+  <p>💖 Created by ANYA & DHANICA</p>
+  <p>Grade 7 - Adelfa | Creative Technology</p>
+  <p>Thank you for visiting our website! 🌸</p>
+</footer>
+
+<script>
+// SAFE STORAGE HELPER
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    console.warn("Storage limit reached.");
+  }
+}
+
+function loadStorage(key, fallback) {
+  try {
+    const item = localStorage.getItem(key);
+    return item ? JSON.parse(item) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+// PROFILE PHOTO UPLOAD + PERSISTENCE
+function loadPic(event, imgId) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image file.");
+    event.target.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById(imgId).src = e.target.result;
+    saveStorage("avatar_" + imgId, e.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+// DARK MODE + PERSISTENCE
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
+  document.getElementById("theme-btn").textContent =
+    isDark ? "☀️ Switch to Light Mode" : "🌙 Switch to Dark Mode";
+}
+
+function toggleTheme() {
+  const isDark = !document.body.classList.contains("dark");
+  applyTheme(isDark);
+  saveStorage("theme_dark", isDark);
+}
+
+// HOBBIES
+function showH(txt) {
+  document.getElementById("h-text").textContent = txt;
+}
+
+// PHOTO GALLERY + PERSISTENCE
+const galleryUpload = document.getElementById("gallery-upload");
+const gallery = document.getElementById("gallery");
+const galleryCount = document.getElementById("gallery-count");
+let photos = loadStorage("anya_dhanica_gallery", []);
+
+galleryUpload.addEventListener("change", function(event) {
+  const files = Array.from(event.target.files);
+  const validFiles = files.filter(file => file.type.startsWith("image/"));
+
+  if (validFiles.length !== files.length) {
+    alert("Some files were not images and were skipped.");
+  }
+
+  validFiles.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      photos.push({
+        id: Date.now() + Math.random(),
+        src: e.target.result
+      });
+      saveStorage("anya_dhanica_gallery", photos);
+      displayGallery();
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value = "";
+});
+
+function displayGallery() {
+  gallery.innerHTML = "";
+  photos.forEach(photo => {
+    const item = document.createElement("div");
+    item.className = "gallery-item";
+
+    const img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = "Gallery photo";
+    img.onclick = function() {
+      openLightbox(photo.src);
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "delete-btn";
+    remove.textContent = "✕";
+    remove.type = "button";
+    remove.title = "Remove photo";
+    remove.setAttribute("aria-label", "Remove photo");
+    remove.onclick = function(e) {
+      e.stopPropagation();
+      photos = photos.filter(p => p.id !== photo.id);
+      saveStorage("anya_dhanica_gallery", photos);
+      displayGallery();
+    };
+
+    item.appendChild(img);
+    item.appendChild(remove);
+    gallery.appendChild(item);
+  });
+
+  galleryCount.textContent =
+    photos.length === 0
+      ? "No photos uploaded yet."
+      : photos.length + (photos.length === 1 ? " photo in your gallery." : " photos in your gallery.");
+}
+
+// LIGHTBOX
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+// EMOJI CUSTOMIZATION + PERSISTENCE
+const defaultEmojis = ["💄", "💃", "🎧", "💻"];
+
+function setEmojiUI(emojiList) {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById("emoji-input" + i).value = emojiList[i - 1];
+    document.getElementById("emoji" + i).textContent = emojiList[i - 1];
+  }
+}
+
+function applyEmojis() {
+  const updated = [];
+  for (let i = 1; i <= 4; i++) {
+    const value = document.getElementById("emoji-input" + i).value.trim();
+    if (!value) {
+      alert("Please enter an emoji in every box.");
+      return;
+    }
+    updated.push(value);
+  }
+  setEmojiUI(updated);
+  saveStorage("anya_dhanica_emojis", updated);
+  alert("Your new emojis have been applied! ✨");
+}
+
+function resetEmojis() {
+  setEmojiUI(defaultEmojis);
+  saveStorage("anya_dhanica_emojis", defaultEmojis);
+}
+
+// RANDOM FUN FACTS
+const facts = [
+  "💅 Demure Anya and Dhanica!",
+  "🔔 Our favorite subject is DISMISSAL!",
+  "🎮 We enjoy playing games together!",
+  "👯‍♀️ Friendship makes everything better!",
+  "💃 We love dancing!",
+  "💄 Makeup makes us happy!"
+];
+let lastFact = -1;
+
+function newFact() {
+  let random;
+  do {
+    random = Math.floor(Math.random() * facts.length);
+  } while (random === lastFact && facts.length > 1);
+  lastFact = random;
+  document.getElementById("f-text").textContent = facts[random];
+}
+
+// CODING DEMONSTRATION
+function demo(type) {
+  const box = document.getElementById("demo-box");
+  if (type === "html") {
+    box.innerHTML = `
+      <p><strong>🧱 HTML:</strong> HTML creates the structure of our website.</p>
+      <pre>&lt;h1&gt;Hello World!&lt;/h1&gt;</pre>
+    `;
+  } else if (type === "css") {
+    box.innerHTML = `
+      <p><strong>🎨 CSS:</strong> CSS adds colors, layouts, and designs.</p>
+      <pre>body {\n  background: #ffe4ef;\n  font-family: Arial;\n}</pre>
+    `;
+  } else if (type === "js") {
+    box.innerHTML = `
+      <p><strong>⚡ JavaScript:</strong> JavaScript makes buttons and features interactive.</p>
+      <pre>document.body.classList.toggle("dark");</pre>
+    `;
+  }
+}
+
+// RESTORE SAVED DATA ON PAGE LOAD
+window.addEventListener("DOMContentLoaded", function() {
+  const savedDark = loadStorage("theme_dark", false);
+  applyTheme(savedDark);
+
+  const savedAnya = loadStorage("avatar_img-anya", null);
+  const savedDhanica = loadStorage("avatar_img-dhanica", null);
+  if (savedAnya) document.getElementById("img-anya").src = savedAnya;
+  if (savedDhanica) document.getElementById("img-dhanica").src = savedDhanica;
+
+  const savedEmojis = loadStorage("anya_dhanica_emojis", defaultEmojis);
+  setEmojiUI(savedEmojis);
+
+  displayGallery();
+});
+</script>
+</body>
+</html>
