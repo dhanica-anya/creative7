@@ -291,13 +291,13 @@ body.dark footer {
   <div class="avatars">
     <label class="av" title="Click to change Anya's photo">
       <img id="img-anya"
-        src="https://placehold.co/150x150/f9a8d4/831843?text=Anya"
+        src="pict5.jpg"
         alt="Anya">
       <input type="file" accept="image/*" onchange="loadPic(event, 'img-anya')">
     </label>
     <label class="av" title="Click to change Dhanica's photo">
       <img id="img-dhanica"
-        src="https://placehold.co/150x150/f9a8d4/831843?text=Dhanica"
+        src="pict6.jpg"
         alt="Dhanica">
       <input type="file" accept="image/*" onchange="loadPic(event, 'img-dhanica')">
     </label>
@@ -400,7 +400,6 @@ body.dark footer {
     </div>
     <div id="demo-box" style="margin-top:15px;">
       <p><strong>🧱 HTML:</strong> Creates the headings, images, and buttons.</p>
-     
     </div>
   </section>
 </main>
@@ -417,6 +416,20 @@ body.dark footer {
 </footer>
 
 <script>
+const DEFAULT_AVATARS = {
+  "img-anya": "pict5.jpg",
+  "img-dhanica": "pict6.jpg"
+};
+
+const PERMANENT_PHOTOS = [
+  { id: "perm-pict1", src: "pict1.jpg", alt: "Photo 1 (pict1.jpg)", permanent: true },
+  { id: "perm-pict2", src: "pict2.jpg", alt: "Photo 2 (pict2.jpg)", permanent: true },
+  { id: "perm-pict3", src: "pict3.jpg", alt: "Photo 3 (pict3.jpg)", permanent: true },
+  { id: "perm-pict4", src: "pict4.jpg", alt: "Photo 4 (pict4.jpg)", permanent: true },
+  { id: "perm-pict5", src: "pict5.jpg", alt: "Photo 5 (pict5.jpg)", permanent: true },
+  { id: "perm-pict6", src: "pict6.jpg", alt: "Photo 6 (pict6.jpg)", permanent: true }
+];
+
 // SAFE STORAGE HELPER
 function saveStorage(key, value) {
   try {
@@ -470,11 +483,19 @@ function showH(txt) {
   document.getElementById("h-text").textContent = txt;
 }
 
-// PHOTO GALLERY + PERSISTENCE
+// PHOTO GALLERY + PERMANENT ATTACHED IMAGES
 const galleryUpload = document.getElementById("gallery-upload");
 const gallery = document.getElementById("gallery");
 const galleryCount = document.getElementById("gallery-count");
-let photos = loadStorage("anya_dhanica_gallery", []);
+
+function normalizeGallery(savedList) {
+  const extraPhotos = Array.isArray(savedList)
+    ? savedList.filter(p => p && p.src && !PERMANENT_PHOTOS.some(perm => perm.src === p.src))
+    : [];
+  return [...PERMANENT_PHOTOS, ...extraPhotos];
+}
+
+let photos = normalizeGallery(loadStorage("anya_dhanica_gallery", PERMANENT_PHOTOS));
 
 galleryUpload.addEventListener("change", function(event) {
   const files = Array.from(event.target.files);
@@ -488,8 +509,10 @@ galleryUpload.addEventListener("change", function(event) {
     const reader = new FileReader();
     reader.onload = function(e) {
       photos.push({
-        id: Date.now() + Math.random(),
-        src: e.target.result
+        id: "extra-" + Date.now() + "-" + Math.random(),
+        src: e.target.result,
+        alt: file.name || "Uploaded photo",
+        permanent: false
       });
       saveStorage("anya_dhanica_gallery", photos);
       displayGallery();
@@ -507,7 +530,7 @@ function displayGallery() {
 
     const img = document.createElement("img");
     img.src = photo.src;
-    img.alt = "Gallery photo";
+    img.alt = photo.alt || "Gallery photo";
     img.onclick = function() {
       openLightbox(photo.src);
     };
@@ -516,10 +539,14 @@ function displayGallery() {
     remove.className = "delete-btn";
     remove.textContent = "✕";
     remove.type = "button";
-    remove.title = "Remove photo";
-    remove.setAttribute("aria-label", "Remove photo");
+    remove.title = photo.permanent ? "Reset permanent photo" : "Remove photo";
+    remove.setAttribute("aria-label", remove.title);
     remove.onclick = function(e) {
       e.stopPropagation();
+      if (photo.permanent) {
+        img.src = photo.src;
+        return;
+      }
       photos = photos.filter(p => p.id !== photo.id);
       saveStorage("anya_dhanica_gallery", photos);
       displayGallery();
@@ -533,7 +560,7 @@ function displayGallery() {
   galleryCount.textContent =
     photos.length === 0
       ? "No photos uploaded yet."
-      : photos.length + (photos.length === 1 ? " photo in your gallery." : " photos in your gallery.");
+      : photos.length + (photos.length === 1 ? " photo in your gallery (6 permanent attached)." : " photos in your gallery (6 permanent attached).");
 }
 
 // LIGHTBOX
@@ -624,14 +651,18 @@ window.addEventListener("DOMContentLoaded", function() {
 
   const savedAnya = loadStorage("avatar_img-anya", null);
   const savedDhanica = loadStorage("avatar_img-dhanica", null);
-  if (savedAnya) document.getElementById("img-anya").src = savedAnya;
-  if (savedDhanica) document.getElementById("img-dhanica").src = savedDhanica;
+  document.getElementById("img-anya").src = savedAnya || DEFAULT_AVATARS["img-anya"];
+  document.getElementById("img-dhanica").src = savedDhanica || DEFAULT_AVATARS["img-dhanica"];
 
   const savedEmojis = loadStorage("anya_dhanica_emojis", defaultEmojis);
   setEmojiUI(savedEmojis);
 
+  photos = normalizeGallery(loadStorage("anya_dhanica_gallery", PERMANENT_PHOTOS));
   displayGallery();
 });
 </script>
 </body>
 </html>
+```[cite: 1, 2, 3, 4, 5, 6, 7]
+
+If you want `pict1.jpg` through `pict6.jpg` arranged in a specific order or paired differently between Anya and Dhanica's avatars, let me know which image goes where[cite: 1, 2, 3, 4, 5, 6, 7].
